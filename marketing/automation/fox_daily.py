@@ -34,10 +34,10 @@ BENEFITS = [
  ('Make routine handoffs easier.','سهّل تسليم المهام المتكررة.'),
 ]
 CTAS = [
- ('Message One Step today.','راسل ون ستيب اليوم.'),
- ('Talk to One Step about your workflow.','تواصل مع ون ستيب بشأن إجراءات عملك.'),
- ('Tell One Step what your team needs.','أخبر ون ستيب بما يحتاجه فريقك.'),
- ('Discuss your next step with One Step.','ناقش خطوتك التالية مع ون ستيب.'),
+ ('Message RoboHub today.','راسل روبو هب اليوم.'),
+ ('Talk to RoboHub about your workflow.','تواصل مع روبو هب بشأن إجراءات عملك.'),
+ ('Tell RoboHub what your team needs.','أخبر روبو هب بما يحتاجه فريقك.'),
+ ('Discuss your next step with RoboHub.','ناقش خطوتك التالية مع روبو هب.'),
 ]
 
 def script(day, variant):
@@ -50,8 +50,8 @@ def script(day, variant):
     topic=TOPICS[n%len(TOPICS)]
     benefit=BENEFITS[(n//len(TOPICS))%len(BENEFITS)]
     cta=CTAS[n//(len(TOPICS)*len(BENEFITS))]
-    cues=[{'en':f'One Step connects {topic[0]} with websites, CRM systems, and business automation.',
-           'ar':f'تربط ون ستيب {topic[1]} بالمواقع الإلكترونية وأنظمة إدارة العملاء وحلول أتمتة الأعمال.'},
+    cues=[{'en':f'RoboHub connects {topic[0]} with websites, CRM systems, and business automation.',
+           'ar':f'تربط روبو هب {topic[1]} بالمواقع الإلكترونية وأنظمة إدارة العملاء وحلول أتمتة الأعمال.'},
           {'en':benefit[0],'ar':benefit[1]}, {'en':cta[0],'ar':cta[1]}]
     fingerprint=hashlib.sha256(json.dumps(cues,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
     return {'day':day,'variant':variant,'title':topic[0].capitalize(), 'cues':cues,
