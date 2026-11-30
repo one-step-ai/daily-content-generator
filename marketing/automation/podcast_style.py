@@ -38,8 +38,8 @@ def render(source,metadata,target):
             image=Image.frombytes('RGB',(width,height),bytes(raw)).convert('RGBA')
             overlay=Image.new('RGBA',(width,height));draw=ImageDraw.Draw(overlay)
             draw.rounded_rectangle((38,72,682,114),radius=12,fill=(8,8,8,190))
-            draw.text((54,82),'ONE STEP',font=font,fill='#D4AF37')
-            draw.text((247,82),'FICTIONAL AI PRESENTER',font=font,fill='#F6F2E9')
+            draw.text((54,82),'ROBOHUB',font=font,fill='#E8B44C')
+            draw.text((247,82),'FICTIONAL AI PRESENTER',font=font,fill='#F5EFE3')
             t=count/fps;cue=data['cues'][active_cue(data['cues'],t)]
             chunks=caption_chunks(cue['ar'],max_words=7)
             progress=max(0,min(.99999,(t-cue['start'])/(cue['end']-cue['start'])))
@@ -53,10 +53,10 @@ def render(source,metadata,target):
             if line:lines.append(line)
             y=1010-(len(lines)-1)*26
             draw.rounded_rectangle((38,y-15,682,y+len(lines)*54+9),radius=14,fill=(5,5,5,218))
-            draw.rectangle((59,y-15,661,y-12),fill='#D4AF37')
+            draw.rectangle((59,y-15,661,y-12),fill='#E8B44C')
             for i,text in enumerate(lines):
                 text=get_display(arabic_reshaper.reshape(text))
-                draw.text(((width-draw.textlength(text,font=arabic))/2,y+i*54),text,font=arabic,fill='#F6F2E9')
+                draw.text(((width-draw.textlength(text,font=arabic))/2,y+i*54),text,font=arabic,fill='#F5EFE3')
             image=Image.alpha_composite(image,overlay).convert('RGB')
             encoder.stdin.write(image.tobytes());count+=1
     finally:
