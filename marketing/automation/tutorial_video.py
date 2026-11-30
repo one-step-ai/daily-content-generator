@@ -7,7 +7,7 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[2]
 W, H, FPS = 720, 1280, 24
-BLACK, GOLD, WHITE = (8, 9, 10), (212, 175, 55), (247, 245, 240)
+BLACK, GOLD, WHITE = (8, 9, 10), (232,180,76), (245,239,227)
 
 
 def render(metadata, audio, target, offset=0, seconds=None):
@@ -122,7 +122,7 @@ def render(metadata, audio, target, offset=0, seconds=None):
         p = max(0, min(1, (t-cue['start'])/(cue['end']-cue['start'])))
         im = bg.copy()
         d = ImageDraw.Draw(im)
-        text(d, (42, 47), 'ONE STEP', 28, GOLD)
+        text(d, (42, 47), 'ROBOHUB', 28, GOLD)
         text(d, (489, 56), 'BUSINESS PLAYBOOK', 16, (160, 155, 135))
         d.line((42, 104, 678, 104), fill=(86, 73, 33), width=2)
         text(d, (43, 135), labels[index], 18, (174, 165, 131))
@@ -213,7 +213,7 @@ def render(metadata, audio, target, offset=0, seconds=None):
                     d.line((76, yy+23, 87, yy+32, 102, yy+11), fill=GOLD, width=4)
                 text(d, (135, yy+6), value, 26)
         else:
-            window(d, (38, 350, 677, 920), 'ONE STEP / CONNECTED WORKFLOWS')
+            window(d, (38, 350, 677, 920), 'ROBOHUB / CONNECTED WORKFLOWS')
             for j, value in enumerate(['Website enquiry', 'Shared CRM record', 'Clear follow-up']):
                 yy = 445+j*122
                 active = j == min(2, int(p*4))
@@ -223,7 +223,7 @@ def render(metadata, audio, target, offset=0, seconds=None):
                 if j < 2:
                     d.line((360, yy+79, 360, yy+112), fill=GOLD, width=3)
                     d.polygon([(360, yy+112), (351, yy+101), (369, yy+101)], fill=GOLD)
-            text(d, (165, 859), 'MESSAGE ONE STEP', 26, GOLD)
+            text(d, (165, 859), 'MESSAGE ROBOHUB', 26, GOLD)
         text(d, (41, 938), 'ILLUSTRATIVE DEMO  /  FICTIONAL DATA', 16, (133, 129, 111))
         level = min(1, energy[min(len(energy)-1, int(t*FPS))]/peak)
         sprite = sprites[1 if level > .24 else 0]
