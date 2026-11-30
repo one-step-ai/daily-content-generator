@@ -88,10 +88,10 @@ def render_legacy(day, *, target=None):
     title, steps, arabic = TIPS[n % len(TIPS)]
     from ugc_captions import TITLES
     segments = [
-        ('BUSINESS HACK', title, 'إليك نصيحة عملية لأعمالك من ون ستيب. '+TITLES[title], 'Here is a practical business tip from One Step. ' + title + '.'),
+        ('BUSINESS HACK', title, 'إليك نصيحة عملية لأعمالك من روبو هب. '+TITLES[title], 'Here is a practical business tip from RoboHub. ' + title + '.'),
         *[(f'STEP {i+1}', step, ar+' حافظ على بساطة هذه الخطوة ليسهل على فريقك تطبيقها باستمرار.', step + ' Keep it simple enough that your team can use it consistently.') for i, (step, ar) in enumerate(zip(steps, arabic))],
         ('PUT IT INTO PRACTICE', 'Start small. Test it. Improve it.', 'ابدأ بمسار عمل واحد، واختبره باستفسار حقيقي، ثم تحقّق من النتيجة قبل توسيعه.', 'Start with one workflow, test it with a real enquiry, and check the result before you expand it.'),
-        ('ONE STEP', 'Websites. CRM. Business automation.', 'تطوّر ون ستيب المواقع الإلكترونية وأنظمة إدارة علاقات العملاء وأتمتة الاستفسارات. راسلنا لمناقشة كيفية تنظيم إجراءات العمل في شركتك.', 'One Step builds websites, CRM systems and enquiry automations. Message us to discuss how your business process could be organised.')
+        ('ROBOHUB', 'Websites. CRM. Business automation.', 'تطوّر روبو هب المواقع الإلكترونية وأنظمة إدارة علاقات العملاء وأتمتة الاستفسارات. راسلنا لمناقشة كيفية تنظيم إجراءات العمل في شركتك.', 'RoboHub builds websites, CRM systems and enquiry automations. Message us to discuss how your business process could be organised.')
     ]
     kokoro = Kokoro(str(CACHE/'kokoro-v1.0.int8.onnx'), str(CACHE/'voices-v1.0.bin'))
     audio, boundaries = [], []
@@ -109,7 +109,7 @@ def render_legacy(day, *, target=None):
     ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
     fonts = {s: ImageFont.truetype(str(CACHE/'sora.ttf'), s) for s in (23,28,32,42,52)}
     arfont = ImageFont.truetype(str(CACHE/'arabic.ttf'), 48, layout_engine=ImageFont.Layout.BASIC)
-    gold=(212,175,55); ivory=(247,245,240); muted=(180,180,175)
+    gold=(232,180,76); ivory=(245,239,227); muted=(180,180,175)
     def wrapped(text,font,max_width):
         lines=[];current=''
         for word in text.split():
@@ -124,7 +124,7 @@ def render_legacy(day, *, target=None):
     cards=[]
     for i,(label,text,ar,_) in enumerate(segments):
         im=Image.new('RGB',(720,1280),(11,11,11));d=ImageDraw.Draw(im)
-        d.text((55,135),'ONE STEP',font=fonts[32],fill=gold)
+        d.text((55,135),'ROBOHUB',font=fonts[32],fill=gold)
         d.line((55,202,665,202),fill=(76,65,32),width=2)
         d.text((55,260),label,font=fonts[23],fill=gold)
         y=350
@@ -190,15 +190,15 @@ def render_tutorial(day, *, target=None, variant=0):
     n = (datetime.fromisoformat(day)-datetime(1970, 1, 1)).days+variant*7
     title, steps, arabic = TIPS[n % len(TIPS)]
     parts = [
-        ('Here is a practical business tip from One Step. '+title+'.',
-         'إليك نصيحة عملية لأعمالك من ون ستيب. '+TITLES[title]),
+        ('Here is a practical business tip from RoboHub. '+title+'.',
+         'إليك نصيحة عملية لأعمالك من روبو هب. '+TITLES[title]),
         *[(step+' Keep it simple enough that your team can use it consistently.',
            ar+' حافظ على بساطة هذه الخطوة ليسهل على فريقك تطبيقها باستمرار.')
           for step, ar in zip(steps, arabic)],
         ('Start with one workflow, test it with a real enquiry, and check the result before you expand it.',
          'ابدأ بمسار عمل واحد، واختبره باستفسار حقيقي، ثم تحقّق من النتيجة قبل توسيعه.'),
-        ('One Step builds websites, CRM systems and enquiry automations. Message us to discuss how your business process could be organised.',
-         'تطوّر ون ستيب المواقع الإلكترونية وأنظمة إدارة علاقات العملاء وأتمتة الاستفسارات. راسلنا لمناقشة كيفية تنظيم إجراءات العمل في شركتك.')]
+        ('RoboHub builds websites, CRM systems and enquiry automations. Message us to discuss how your business process could be organised.',
+         'تطوّر روبو هب المواقع الإلكترونية وأنظمة إدارة علاقات العملاء وأتمتة الاستفسارات. راسلنا لمناقشة كيفية تنظيم إجراءات العمل في شركتك.')]
     model = Kokoro(str(CACHE/'kokoro-v1.0.int8.onnx'), str(CACHE/'voices-v1.0.bin'))
     chunks, cues, clock = [], [], 0.
     for english, ar in parts:
