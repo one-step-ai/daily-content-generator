@@ -88,7 +88,7 @@ def render(source, metadata, target, seconds=None, offset=0, animate_camera=True
             overlay=Image.new('RGBA',(W,H));d=ImageDraw.Draw(overlay)
             # Covers the legacy tiny label in sample input; native new renders have no baked labels.
             d.rounded_rectangle((64,67,656,153),radius=22,fill=(13,17,21,255))
-            d.text((88,89),'ONE STEP',font=fonts[28],fill=gold)
+            d.text((88,89),'ROBOHUB',font=fonts[28],fill=gold)
             d.text((328,94),'FICTIONAL AI PRESENTER',font=fonts[20],fill=ivory)
             d.rectangle((89,136,631,139),fill=(226,188,87,90))
             # Lower-third information replaces the old tiny subtitles, inside Reels safe areas.
@@ -114,7 +114,7 @@ def render(source, metadata, target, seconds=None, offset=0, animate_camera=True
                     if j<2:d.line((x+181,936,x+194,936),fill=gold,width=2)
             else:
                 d.rounded_rectangle((64,908,656,968),radius=13,fill=gold)
-                centered(d,'MESSAGE ONE STEP',924,fonts[25],(12,18,22,255))
+                centered(d,'MESSAGE ROBOHUB',924,fonts[25],(12,18,22,255))
             chunks=caption_chunks(caption(data,cue));chunk=chunks[min(len(chunks)-1,int(progress*len(chunks)))]
             lines=[];line=''
             for word in chunk.split():
